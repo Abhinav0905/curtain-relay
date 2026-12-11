@@ -1,0 +1,19 @@
+{
+  "name": "curtain-relay",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "seed": "node scripts/seed.mjs",
+    "start": "node server.mjs",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "@relate/relate": "1.6.0",
+    "@relate/relate-wasm": "1.6.0"
+  }
+}
