@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="description" content="Find a rehearsal-backed recast when a performer calls out.">
+  <title>Curtain Relay — Show desk</title>
+  <link rel="stylesheet" href="./src/style.css">
+  <script type="module" src="./src/app.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#desk">Skip to show desk</a>
+  <header class="masthead">
+    <a class="wordmark" href="./" aria-label="Curtain Relay home">
+      <span class="symbol" aria-hidden="true"><i></i><i></i><i></i></span>
+      <span>Curtain <b>Relay</b></span>
+    </a>
+    <span id="database-state" class="connection"><i aria-hidden="true"></i> Opening Relate</span>
+  </header>
+  <main id="desk">
+    <section class="hero" aria-labelledby="show-title">
+      <div class="hero-copy">
+        <p class="kicker">Stage manager’s desk</p>
+        <h1 id="show-title">The Last Train<br>at Lantern Bay</h1>
+        <p>Find a rehearsed cover that fits tonight’s cues and quick changes.</p>
+      </div>
+      <aside class="show-meta" aria-label="Show information">
+        <span>Tonight's production</span>
+        <dl>
+          <div><dt>Scenes</dt><dd id="scene-count">—</dd></div>
+          <div><dt>Roles</dt><dd id="role-count">—</dd></div>
+          <div><dt>Cast pool</dt><dd id="cast-count">—</dd></div>
+        </dl>
+      </aside>
+    </section>
+
+    <div class="desk-grid">
+      <aside class="cases" aria-label="Planning cases">
+        <h2>Callouts</h2>
+        <div id="scenario-list" class="scenario-list"></div>
+        <div class="cast-picker">
+          <label for="cast-select">Try another callout</label>
+          <select id="cast-select" disabled><option value="">Choose a performer</option></select>
+        </div>
+      </aside>
+
+      <section class="workspace" aria-labelledby="case-title">
+        <div class="workspace-heading">
+          <div>
+            <p id="case-label" class="kicker">Planning case</p>
+            <h2 id="case-title">Preparing tonight's cue sheet</h2>
+            <p id="case-brief"></p>
+          </div>
+          <button id="run-plan" class="primary" type="button" disabled>Find a recast</button>
+        </div>
+        <div id="cue-adjustment" class="cue-adjustment" hidden>
+          <label for="cue-delay">Platform cue delay</label>
+          <input id="cue-delay" type="range" min="0" max="45" step="1" value="0">
+          <output id="cue-delay-value" for="cue-delay">0s</output>
+        </div>
+
+        <p id="status" class="screen-reader" role="status"></p>
+        <p id="error" class="error" role="alert" hidden></p>
+
+        <section id="ready-panel" class="ready-panel">
+          <span class="ready-icon" aria-hidden="true">↳</span>
+          <div><h3>Run the cue check</h3><p>The planner reads the cast, rehearsal sign-offs and cue timing from Relate.</p></div>
+        </section>
+
+        <section id="result" aria-label="Recast result" hidden>
+          <div id="decision"></div>
+          <div id="relay" class="relay" hidden></div>
+          <div class="detail">
+            <div class="tabs" role="tablist" aria-label="Plan details">
+              <button id="tab-cues" type="button" role="tab" aria-selected="true" aria-controls="panel-cues" data-tab="cues">Cue timeline</button>
+              <button id="tab-proof" type="button" role="tab" aria-selected="false" aria-controls="panel-proof" data-tab="proof" tabindex="-1">Why this works</button>
+              <button id="tab-graph" type="button" role="tab" aria-selected="false" aria-controls="panel-graph" data-tab="graph" tabindex="-1">Relate paths</button>
+            </div>
+            <section id="panel-cues" class="panel" role="tabpanel" aria-labelledby="tab-cues" tabindex="0"></section>
+            <section id="panel-proof" class="panel" role="tabpanel" aria-labelledby="tab-proof" tabindex="0" hidden></section>
+            <section id="panel-graph" class="panel" role="tabpanel" aria-labelledby="tab-graph" tabindex="0" hidden></section>
+          </div>
+        </section>
+      </section>
+    </div>
+    <footer>Fictional production <span>Times are relative to curtain.</span></footer>
+  </main>
+</body>
+</html>
