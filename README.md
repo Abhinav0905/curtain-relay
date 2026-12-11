@@ -4,7 +4,7 @@ One actor calls out. Can the show open with the rehearsed cast you still have?
 
 Curtain Relay checks a proposed recast against rehearsal sign-offs, overlapping cues and measured wardrobe times. It gives the stage manager either a plan to review or the specific reason to hold the curtain.
 
-[Try the browser demo](https://abhinav0905.github.io/curtain-relay/).
+[Try the browser demo](https://curtain-relay.abhinav-0905.chatgpt.site) or [watch the 1:40 walkthrough](https://youtu.be/bmipv_uR5c4).
 
 ## Run it
 
